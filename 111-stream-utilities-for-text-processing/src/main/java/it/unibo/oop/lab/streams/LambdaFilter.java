@@ -7,8 +7,13 @@ import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.io.Serial;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -37,11 +42,27 @@ public final class LambdaFilter extends JFrame {
     @Serial
     private static final long serialVersionUID = 1760990730218643730L;
 
+    private static final String ANY_NON_WORD = "(\\s|\\p{Punct})+";
+
     private enum Command {
         /**
          * Commands.
          */
-        IDENTITY("No modifications", Function.identity());
+        IDENTITY("No modifications", Function.identity()),
+        LOWERCASE("Lower Case", s -> s.toLowerCase()),
+        CHARS("Chars Count", c -> String.valueOf(c.length())),
+        LINES("Lines Count", l -> String.valueOf(l.lines().count())),
+        ALPHABETIC("Alphabetic Order", a -> {
+            String[] l = a.split(" ", -1);
+            return Arrays.stream(l).sorted().reduce((s1,s2) -> s1.concat(" " + s2)).get();
+        }),
+        WORDC("Word Count", s ->
+            Arrays.stream(s.split(ANY_NON_WORD))
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet().stream()
+                .map(e -> e.getKey() + " -> " + e.getValue())
+                .collect(Collectors.joining("\n"))
+        );
 
         private final String commandName;
         private final Function<String, String> fun;
