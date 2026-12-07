@@ -1,9 +1,5 @@
 package it.unibo.oop.reactivegui01;
 
-import it.unibo.oop.JFrameUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.io.Serial;
 import java.lang.reflect.InvocationTargetException;
 
@@ -12,6 +8,11 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import it.unibo.oop.JFrameUtil;
 
 /**
  * This is a first example on how to realize a reactive GUI.
